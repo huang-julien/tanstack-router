@@ -1,6 +1,6 @@
 import { VIRTUAL_MODULES } from '@tanstack/start-server-core'
 import { generateSerializationAdaptersModule } from '../serialization-adapters-module'
-import { START_ENVIRONMENT_NAMES } from '../constants'
+import { getEnvironmentConsumer } from '../constants'
 import { createIdFilter } from '../utils'
 import type { SerializationAdapterConfig } from '../types'
 import type { PluginOption } from 'vite'
@@ -39,10 +39,7 @@ export function serializationAdaptersPlugin(opts: {
           return undefined
         }
 
-        const runtime =
-          this.environment.name === START_ENVIRONMENT_NAMES.client
-            ? 'client'
-            : 'server'
+        const runtime = getEnvironmentConsumer(this.environment)
 
         return getModuleId(runtime, this.environment.config.command)
       },

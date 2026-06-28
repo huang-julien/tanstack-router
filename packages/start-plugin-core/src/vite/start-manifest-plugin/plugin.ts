@@ -1,7 +1,11 @@
 import { joinURL } from 'ufo'
 import { VIRTUAL_MODULES } from '@tanstack/start-server-core'
 import { rootRouteId } from '@tanstack/router-core'
-import { DEV_CLIENT_ENTRY, START_ENVIRONMENT_NAMES } from '../../constants'
+import {
+  DEV_CLIENT_ENTRY,
+  START_ENVIRONMENT_NAMES,
+  getEnvironmentConsumer,
+} from '../../constants'
 import {
   buildStartManifest,
   createManifestAssetResolvers,
@@ -29,11 +33,11 @@ export function startManifestPlugin(opts: {
     {
       name: 'tanstack-start:start-manifest-capture-client-build',
       applyToEnvironment(environment) {
-        return environment.name === START_ENVIRONMENT_NAMES.client
+        return getEnvironmentConsumer(environment) === 'client'
       },
       enforce: 'post',
       generateBundle(_options, bundle) {
-        if (this.environment.name !== START_ENVIRONMENT_NAMES.client) {
+        if (getEnvironmentConsumer(this.environment) !== 'client') {
           throw new Error(
             `Unexpected environment for client build capture: ${this.environment.name}`,
           )

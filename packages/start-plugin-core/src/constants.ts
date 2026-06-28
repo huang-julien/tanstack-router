@@ -12,6 +12,12 @@ export const VITE_ENVIRONMENT_NAMES = START_ENVIRONMENT_NAMES
 
 export type ViteEnvironmentNames = StartEnvironmentName
 
+export function getEnvironmentConsumer(env: {
+  config: { consumer: 'client' | 'server' }
+}): 'client' | 'server' {
+  return env.config.consumer
+}
+
 // for client and router:
 // if a user has a custom server/client entry point file, resolve.alias will point to this
 // otherwise it will be aliased to the default entry point in the respective framework plugin

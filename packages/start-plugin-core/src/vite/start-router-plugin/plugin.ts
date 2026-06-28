@@ -5,7 +5,7 @@ import {
 } from '@tanstack/router-plugin/vite'
 import path from 'pathe'
 import { normalizePath } from 'vite'
-import { VITE_ENVIRONMENT_NAMES } from '../../constants'
+import { VITE_ENVIRONMENT_NAMES, getEnvironmentConsumer } from '../../constants'
 import { routesManifestPlugin } from '../../start-router-plugin/generator-plugins/routes-manifest-plugin'
 import { prerenderRoutesPlugin } from '../../start-router-plugin/generator-plugins/prerender-routes-plugin'
 import { buildRouteTreeFileFooterFromConfig } from '../../start-router-plugin/route-tree-footer'
@@ -92,7 +92,7 @@ export function tanStackStartRouter(
   const clientTreePlugin: Plugin = {
     name: 'tanstack-start:route-tree-client-plugin',
     enforce: 'pre',
-    applyToEnvironment: (env) => env.name === VITE_ENVIRONMENT_NAMES.client,
+    applyToEnvironment: (env) => getEnvironmentConsumer(env) === 'client',
     configureServer(server) {
       clientEnvironment = server.environments[VITE_ENVIRONMENT_NAMES.client]
     },
